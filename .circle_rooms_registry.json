@@ -1,0 +1,39 @@
+{
+  "rooms": [
+    {
+      "room_id": "default",
+      "subdomain": "asliri",
+      "custom_domain": null,
+      "brand_name": "CIRCLESPACE",
+      "name": "CIRCLESPACE",
+      "tagline": "Enterprise Collaboration & Management",
+      "description": "Enterprise collaboration portal on CIRCLESPACE.",
+      "org_levels": [
+        "Executive",
+        "Division",
+        "Department",
+        "Team"
+      ],
+      "divisions": [
+        "Management",
+        "Marketing",
+        "Sales",
+        "IT",
+        "Finance",
+        "Legal",
+        "HRGA"
+      ],
+      "logo_file_id": "default_workspace_logo",
+      "favicon_file_id": null,
+      "login_image_file_id": "default_login_bg",
+      "allowed_domains": [
+        "asliri.id"
+      ],
+      "auto_join_domain": true,
+      "require_approval": true,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "invite_code": "ASLI-CIRCLE",
+      "invite_code_enabled": true
+    }
+  ]
+}

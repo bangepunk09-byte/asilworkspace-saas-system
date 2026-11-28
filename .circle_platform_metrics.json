@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-11-22T16:17:51.173Z",
+  "rooms": {
+    "default": {
+      "requests_total": 6,
+      "errors_4xx": 0,
+      "errors_5xx": 0,
+      "last_active_at": "2026-11-22T16:17:48.172Z",
+      "hourly_buckets": {
+        "2026-11-21T15": 4,
+        "2026-11-22T16": 2
+      }
+    }
+  }
+}

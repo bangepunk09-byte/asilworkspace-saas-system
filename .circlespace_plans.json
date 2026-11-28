@@ -1,0 +1,89 @@
+{
+  "updated_at": "2026-11-28T07:49:46.463Z",
+  "plans": [
+    {
+      "id": "plan_free",
+      "slug": "free",
+      "name": "Free Starter",
+      "tagline": "Gratis selamanya untuk tim kecil hingga 5 anggota.",
+      "monthly_price_idr": 0,
+      "yearly_price_idr": 0,
+      "max_users": 5,
+      "storage_quota_mb": 512,
+      "features": [
+        "Maksimal 5 anggota tim aktif",
+        "Chat, Grup Divisi, Beranda & Kanban Tugas",
+        "Sinkronisasi Google Calendar & Google Drive",
+        "Penyimpanan workspace 512 MB"
+      ],
+      "badge": "Gratis",
+      "highlight": false,
+      "is_active": true,
+      "sort_order": 1,
+      "updated_at": "2026-11-28T07:49:46.463Z"
+    },
+    {
+      "id": "plan_growth",
+      "slug": "growth",
+      "name": "Growth Team",
+      "tagline": "Untuk tim berkembang yang membutuhkan kuota hingga 25 anggota.",
+      "monthly_price_idr": 149000,
+      "yearly_price_idr": 1490000,
+      "max_users": 25,
+      "storage_quota_mb": 5120,
+      "features": [
+        "Hingga 25 anggota tim aktif",
+        "Penyimpanan workspace 5 GB",
+        "Undangan Email & Google Workspace Sync penuh",
+        "Auto Backup harian & Log Audit lengkap"
+      ],
+      "badge": "Populer",
+      "highlight": true,
+      "is_active": true,
+      "sort_order": 2,
+      "updated_at": "2026-11-28T07:49:46.463Z"
+    },
+    {
+      "id": "plan_business",
+      "slug": "business",
+      "name": "Business Pro",
+      "tagline": "Untuk perusahaan menengah hingga 100 karyawan aktif.",
+      "monthly_price_idr": 399000,
+      "yearly_price_idr": 3990000,
+      "max_users": 100,
+      "storage_quota_mb": 20480,
+      "features": [
+        "Hingga 100 anggota tim aktif",
+        "Penyimpanan workspace 20 GB",
+        "Custom Domain Perusahaan (CNAME)",
+        "Laporan Mingguan Email & Priority Support"
+      ],
+      "badge": "Terbaik",
+      "highlight": false,
+      "is_active": true,
+      "sort_order": 3,
+      "updated_at": "2026-11-28T07:49:46.463Z"
+    },
+    {
+      "id": "plan_enterprise",
+      "slug": "enterprise",
+      "name": "Enterprise Scale",
+      "tagline": "Skala organisasi besar dengan kuota hingga 500 anggota.",
+      "monthly_price_idr": 999000,
+      "yearly_price_idr": 9990000,
+      "max_users": 500,
+      "storage_quota_mb": 102400,
+      "features": [
+        "Hingga 500 anggota tim aktif",
+        "Penyimpanan workspace 100 GB",
+        "Custom Domain & Kontrol Kebijakan Penuh",
+        "Dedicated Backup & Pemulihan Instan"
+      ],
+      "badge": "Enterprise",
+      "highlight": false,
+      "is_active": true,
+      "sort_order": 4,
+      "updated_at": "2026-11-28T07:49:46.463Z"
+    }
+  ]
+}

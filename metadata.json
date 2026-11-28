@@ -1,0 +1,8 @@
+{
+  "name": "CIRCLESPACE",
+  "description": "CIRCLESPACE — Enterprise collaboration workspace with Google Auth, Calendar, Drive, and SaaS multi-tenant subscription management",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "WorkspaceBackup": {
+      "title": "WorkspaceBackup",
+      "description": "Metadata and summary counts for a full CIRCLESPACE workspace backup snapshot (chatting, tasks, members, feed, projects, boards, settings).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "workspaceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "version": {
+          "type": "integer"
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "ownerEmail",
+        "workspaceName",
+        "label",
+        "version",
+        "chunkCount",
+        "summary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceBackupChunk": {
+      "title": "WorkspaceBackupChunk",
+      "description": "Chunked native map/list payload belonging to a WorkspaceBackup snapshot so large chats, tasks, feeds, and member records stay well below the 1MB Firestore document limit.",
+      "type": "object",
+      "properties": {
+        "backupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "section": {
+          "type": "string",
+          "enum": ["core", "users", "tasks", "conversations", "messages", "posts", "extra", "uploads"]
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "backupId",
+        "ownerUid",
+        "section",
+        "chunkIndex",
+        "payload",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SaasPlan": {
+      "title": "SaasPlan",
+      "description": "Dynamic CIRCLESPACE SaaS subscription tier configuration managed by Platform Admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "monthlyPriceIdr": {
+          "type": "integer"
+        },
+        "yearlyPriceIdr": {
+          "type": "integer"
+        },
+        "maxUsers": {
+          "type": "integer"
+        },
+        "storageQuotaMb": {
+          "type": "integer"
+        },
+        "features": {
+          "type": "array"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "name",
+        "tagline",
+        "monthlyPriceIdr",
+        "yearlyPriceIdr",
+        "maxUsers",
+        "storageQuotaMb",
+        "features",
+        "isActive",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceBilling": {
+      "title": "WorkspaceBilling",
+      "description": "Subscription tier, seat quota, and billing status metadata per CIRCLESPACE workspace room.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "planSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["monthly", "yearly"]
+        },
+        "subscriptionStatus": {
+          "type": "string",
+          "enum": ["free", "active", "past_due", "canceled"]
+        },
+        "maxUsers": {
+          "type": "integer"
+        },
+        "storageQuotaMb": {
+          "type": "integer"
+        },
+        "expiresAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomId",
+        "ownerUid",
+        "ownerEmail",
+        "planSlug",
+        "billingCycle",
+        "subscriptionStatus",
+        "maxUsers",
+        "storageQuotaMb",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BillingTransaction": {
+      "title": "BillingTransaction",
+      "description": "Local payment gateway transaction record (QRIS, Virtual Account, E-Wallet) tied to a WorkspaceBilling document.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "amountIdr": {
+          "type": "integer"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["qris", "bank_transfer", "ewallet"]
+        },
+        "paymentChannel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["local_sandbox", "midtrans", "xendit"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid", "failed", "expired"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "roomId",
+        "ownerUid",
+        "planSlug",
+        "amountIdr",
+        "paymentMethod",
+        "paymentChannel",
+        "provider",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceInvitation": {
+      "title": "WorkspaceInvitation",
+      "description": "Email invitation record sent by Workspace Super Admin/Admin to onboard new CIRCLESPACE members.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invitedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member", "manager", "admin", "super_admin"]
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "revoked", "expired"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "invitedByUid",
+        "email",
+        "role",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role marker documents keyed by Firebase Auth UID."
+    },
+    "/workspaceBackups/{backupId}": {
+      "schema": { "$ref": "#/entities/WorkspaceBackup" },
+      "description": "Workspace backup snapshot headers (including personal live_sync_{uid}, shared team live sync shared_workspace_live, and hourly shared_YYYYMMDD_HH snapshots)."
+    },
+    "/workspaceBackups/{backupId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/WorkspaceBackupChunk" },
+      "description": "Chunked workspace collections (chats, tasks, members, feed, projects, branding, notes, uploads) under each backup snapshot."
+    },
+    "/saasPlans/{planId}": {
+      "schema": { "$ref": "#/entities/SaasPlan" },
+      "description": "Dynamic SaaS subscription plans configurable by Platform Admins."
+    },
+    "/workspaceBilling/{roomId}": {
+      "schema": { "$ref": "#/entities/WorkspaceBilling" },
+      "description": "Per-room subscription tier, member quota (5 free, expandable via upgrade), and billing state."
+    },
+    "/workspaceBilling/{roomId}/transactions/{orderId}": {
+      "schema": { "$ref": "#/entities/BillingTransaction" },
+      "description": "Local payment gateway transaction records (QRIS, Virtual Account, E-Wallet) per workspace room."
+    },
+    "/workspaceInvitations/{inviteId}": {
+      "schema": { "$ref": "#/entities/WorkspaceInvitation" },
+      "description": "Email invitation records sent by workspace admins."
+    }
+  }
+}
